@@ -1,0 +1,44 @@
+
+📒 خطوات تشغيل PostgreSQL على Docker وربطه بـ IntelliJ IDEA
+
+1️⃣ تحميل PostgreSQL image من Docker Hub
+docker pull postgres:latest
+
+2️⃣ إنشاء وتشغيل Container جديد للـ PostgreSQL
+- POSTGRES_USER: اسم المستخدم
+- POSTGRES_PASSWORD: الباسورد
+- POSTGRES_DB: اسم قاعدة البيانات
+- --name: اسم الـ container
+- -p: فتح المنفذ 5432
+الأمر:
+docker run --name postgres-container2   -e POSTGRES_USER=username   -e POSTGRES_PASSWORD=password   -e POSTGRES_DB=demo_db   -p 5432:5432   -d postgres:latest
+
+3️⃣ التأكد من أن الـ container شغال
+docker ps
+
+4️⃣ الدخول إلى الـ psql داخل الـ container
+docker exec -it postgres-container2 psql -U username -d demo_db
+
+5️⃣ أوامر SQL داخل الـ psql:
+- عرض الجداول: \dt
+- عرض البيانات من جدول معين: SELECT * FROM table_name;
+- الخروج من psql: \q
+
+6️⃣ إذا حصل Conflict بسبب وجود container بنفس الاسم:
+- عرض كل الـ containers (حتى اللي مش شغالة):
+  docker ps -a
+- تشغيل container قديم:
+  docker start container_name
+- حذف container قديم:
+  docker rm container_name
+
+🔹 ربط PostgreSQL بالـ IntelliJ IDEA:
+1. افتحي التبويب Database → + → Data Source → PostgreSQL
+2. البيانات:
+   - Host: localhost
+   - Port: 5432
+   - Database: demo_db
+   - User: username
+   - Password: password
+3. اضغطي Test Connection للتأكد أن الاتصال ناجح.
+4. بعد الربط، تقدري تشوفي الجداول وتعملي Queries مباشرة من IntelliJ.
